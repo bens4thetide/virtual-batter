@@ -104,7 +104,7 @@ h1, h2, p { margin-top: 0; }.welcome-row h1, .view-heading h1 { margin: 0; font:
 .session-scoreboard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 16px; gap: 2px; padding: 2px; border: 1px solid #2e312b; background: var(--ink); color: var(--white); }
 .score-count { grid-column: 1 / -1; display: contents; }
 .score-count > div { display: grid; grid-template-rows: auto auto; padding: 2px; }
-.score-count > div span { color: #b8bbb1; font-size: 8px; font-weight: 700; letter-spacing: 1px; text-align: center; }
+.score-count > div span { color: #b8bbb1; font-size: 8px; font-weight: 700; letter-spacing: 1px; text-align: center; white-space: nowrap; }
 .score-count > div strong { color: var(--yellow); font: 700 22px/.9 var(--display); text-align: center; }
 .score-inning { display: none; }
 .score-tracking { display: none; }
@@ -271,9 +271,11 @@ html.device-preview .session-actions { align-self: auto; gap: 2px; }
 html.device-preview .session-actions .button { min-height: 20px; padding: 0 3px; font-size: 4px; }
 html.device-preview .session-scoreboard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 1px; gap: 1px; padding: 1px; }
 html.device-preview .score-count { grid-column: 1 / -1; display: contents; }
-html.device-preview .score-count > div { display: grid; grid-template-rows: auto 1fr; padding: 2px; align-items: end; }
-html.device-preview .score-count > div span { font-size: 3px; letter-spacing: .2px; text-align: center; line-height: 1.1; min-height: 20px; display: flex; align-items: center; justify-content: center; }
-html.device-preview .score-count > div strong { text-align: center; }
+html.device-preview .session-scoreboard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 1px; gap: 1px; padding: 1px; }
+html.device-preview .score-count { grid-column: 1 / -1; display: contents; }
+html.device-preview .score-count > div { display: flex; flex-direction: column; padding: 1px; align-items: center; min-height: 50px; }
+html.device-preview .score-count > div span { font-size: 3px; letter-spacing: .2px; text-align: center; line-height: 1.1; flex: 1; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+html.device-preview .score-count > div strong { text-align: center; font-size: 16px; white-space: nowrap; align-self: flex-end; padding-bottom: 1px; }
 html.device-preview .score-inning { display: none; }
 html.device-preview .score-tracking { display: none; }
 html.device-preview .score-count { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 0; }
