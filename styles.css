@@ -101,20 +101,11 @@ h1, h2, p { margin-top: 0; }.welcome-row h1, .view-heading h1 { margin: 0; font:
 .bases-summary { margin: 0; color: #777a70; font-size: 7px; font-weight: 700; letter-spacing: .5px; text-align: center; }
 .session-actions { display: flex; align-items: center; gap: 7px; }
 .session-actions .button { min-height: 38px; gap: 8px; padding: 0 10px; font-size: 8px; white-space: nowrap; }
-.pitch-session-heading { flex-direction: row; align-items: center; gap: 4px; padding: 0px 0 0px; display: none; }
-.session-scoreboard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto auto; margin-bottom: 16px; gap: 2px; padding: 2px; border: 1px solid #2e312b; background: var(--ink); color: var(--white); }
+.session-scoreboard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 16px; gap: 2px; padding: 2px; border: 1px solid #2e312b; background: var(--ink); color: var(--white); }
 .score-count { grid-column: 1 / -1; display: contents; }
-.score-count > div { grid-row: 1; padding: 2px; }
-.score-count > div:nth-child(1) { grid-column: 1; }
-.score-count > div:nth-child(2) { grid-column: 2; }
-.score-count > div:nth-child(3) { grid-column: 3; }
-.score-count > div:nth-child(4) { grid-column: 4; }
-.score-count > div:nth-child(5) { grid-column: 5; }
-.score-count > div:nth-child(6) { grid-column: 6; }
-.score-count > div span { order: -1; display: block; grid-row: 1; }
-.score-count > div strong { order: 0; display: block; grid-row: 2; }
-.score-heading, .score-values span, .score-inning span, .score-count span { color: #b8bbb1; font-size: 8px; font-weight: 700; letter-spacing: 1px; text-align: center; }
-.score-values strong, .score-inning strong, .score-count strong { color: var(--yellow); font: 700 22px/.9 var(--display); text-align: center; }
+.score-count > div { display: grid; grid-template-rows: auto auto; padding: 2px; }
+.score-count > div span { color: #b8bbb1; font-size: 8px; font-weight: 700; letter-spacing: 1px; text-align: center; }
+.score-count > div strong { color: var(--yellow); font: 700 22px/.9 var(--display); text-align: center; }
 .score-inning { display: none; }
 .score-tracking { display: none; }
 .result-next { margin: 8px 0 0; color: #676a61; font-size: 8px; font-weight: 700; letter-spacing: .8px; }
@@ -277,19 +268,11 @@ html.device-preview .pitch-session-heading > div:first-child .eyebrow { display:
 html.device-preview .pitch-session-heading h1 { font-size: 16px; }
 html.device-preview .session-actions { align-self: auto; gap: 2px; }
 html.device-preview .session-actions .button { min-height: 20px; padding: 0 3px; font-size: 4px; }
-html.device-preview .session-scoreboard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto auto; margin-bottom: 1px; gap: 2px; padding: 2px; }
+html.device-preview .session-scoreboard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 1px; gap: 2px; padding: 2px; }
 html.device-preview .score-count { grid-column: 1 / -1; display: contents; }
-html.device-preview .score-count > div { grid-row: 1; padding: 2px; }
-html.device-preview .score-count > div:nth-child(1) { grid-column: 1; }
-html.device-preview .score-count > div:nth-child(2) { grid-column: 2; }
-html.device-preview .score-count > div:nth-child(3) { grid-column: 3; }
-html.device-preview .score-count > div:nth-child(4) { grid-column: 4; }
-html.device-preview .score-count > div:nth-child(5) { grid-column: 5; }
-html.device-preview .score-count > div:nth-child(6) { grid-column: 6; }
-html.device-preview .score-count > div span { order: -1; display: block; grid-row: 1; }
-html.device-preview .score-count > div strong { order: 0; display: block; grid-row: 2; }
-html.device-preview .score-heading, html.device-preview .score-values span, html.device-preview .score-inning span, html.device-preview .score-count span { font-size: 4px; letter-spacing: .2px; text-align: center; }
-html.device-preview .score-values strong, html.device-preview .score-inning strong, html.device-preview .score-count strong { text-align: center; }
+html.device-preview .score-count > div { display: grid; grid-template-rows: auto auto; padding: 2px; }
+html.device-preview .score-count > div span { font-size: 4px; letter-spacing: .2px; text-align: center; }
+html.device-preview .score-count > div strong { text-align: center; }
 html.device-preview .score-inning { display: none; }
 html.device-preview .score-tracking { display: none; }
 html.device-preview .score-count { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 0; }
