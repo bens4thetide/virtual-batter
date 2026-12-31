@@ -262,22 +262,21 @@ html.device-preview .app-shell { display: block; padding: 0; }
 html.device-preview .main-content { width: 100%; padding: 1px; }
 html.device-preview .welcome-row { min-height: 0; grid-template-columns: 1fr; padding: 0; border-bottom: 0; }
 html.device-preview .welcome-row h1 { font-size: 24px; line-height: 1; }
-html.device-preview .pitch-session-heading { align-items: center; flex-direction: row; gap: 2px; padding: 1px 0 1px; }
+html.device-preview .pitch-session-heading { align-items: center; flex-direction: row; gap: 2px; padding: 0px 0 0px; display: none; }
 html.device-preview .pitch-session-heading > div:first-child .eyebrow { display: none; }
 html.device-preview .pitch-session-heading h1 { font-size: 16px; }
 html.device-preview .session-actions { align-self: auto; gap: 2px; }
 html.device-preview .session-actions .button { min-height: 20px; padding: 0 3px; font-size: 4px; }
-html.device-preview .session-scoreboard { display: grid; grid-template-columns: minmax(0, 1fr) 45px; margin-bottom: 1px; gap: 1px; }
-html.device-preview .score-count { grid-column: 1; gap: 2px; padding: 2px; }
-html.device-preview .score-values { gap: 2px; }
-html.device-preview .score-values > div { gap: 1px; }
-html.device-preview .score-heading, html.device-preview .score-values span, html.device-preview .score-inning span { font-size: 4px; letter-spacing: .2px; }
-html.device-preview .score-values strong, html.device-preview .score-inning strong { font-size: 12px; }
-html.device-preview .score-inning { grid-column: 2; grid-row: 1; min-width: 45px; padding: 2px; }
-html.device-preview .score-tracking { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; padding: 1px 2px; border-top: 1px solid #343730; }
-html.device-preview .score-tracking > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1px; }
-html.device-preview .score-tracking span { font-size: 3px; letter-spacing: .15px; }
-html.device-preview .score-tracking strong { font-size: 10px; }
+html.device-preview .session-scoreboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 1px; gap: 2px; padding: 2px; }
+html.device-preview .score-count { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 0; }
+html.device-preview .score-inning { grid-column: 1; padding: 0; }
+html.device-preview .score-values { display: contents; }
+html.device-preview .score-values > div { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+html.device-preview .score-heading, html.device-preview .score-values span, html.device-preview .score-inning span { font-size: 4px; letter-spacing: .2px; order: -1; }
+html.device-preview .score-values strong, html.device-preview .score-inning strong { font-size: 12px; order: 0; }
+html.device-preview .score-tracking { display: none; }
+html.device-preview .zone-panel .panel-topline { display: none; }
+html.device-preview .zone-panel .panel-hint { display: none; }
 html.device-preview .pitch-layout { display: grid; grid-template-columns: 1fr 160px; grid-template-rows: 48px 1fr; gap: 2px; height: calc(100% - 55px); }
 html.device-preview .pitch-type-control { grid-column: 1 / -1; grid-row: 1; padding: 1px 2px; margin: 0; display: block !important; order: unset; }
 html.device-preview .zone-panel { grid-column: 1; grid-row: 2; padding: 2px; overflow: hidden; display: flex; flex-direction: column; }
