@@ -261,17 +261,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html.device-preview .topbar, html.device-preview .home-art, html.device-preview .home-bottom, html.device-preview .intro-copy, html.device-preview .iphone-preview-link, html.device-preview .rail { display: none !important; }
 html.device-preview .app-shell { display: block; padding: 0; }
 html.device-preview .main-content { width: 100%; padding: 1px; }
-html.device-preview .welcome-row { min-height: 0; grid-template-columns: 1fr; padding: 0; border-bottom: 0; }
+html.device-preview .welcome-row { min-height: 0; grid-template-columns: 1fr; padding: 0; border-bottom: 0; display: none; }
+html.device-preview .pitch-session-heading { display: none !important; }
 html.device-preview .welcome-row h1 { font-size: 24px; line-height: 1; }
 html.device-preview .pitch-session-heading { align-items: center; flex-direction: row; gap: 2px; padding: 0px 0 0px; display: none; }
 html.device-preview .pitch-session-heading > div:first-child .eyebrow { display: none; }
 html.device-preview .pitch-session-heading h1 { font-size: 16px; }
 html.device-preview .session-actions { align-self: auto; gap: 2px; }
 html.device-preview .session-actions .button { min-height: 20px; padding: 0 3px; font-size: 4px; }
-html.device-preview .session-scoreboard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 1px; gap: 2px; padding: 2px; }
+html.device-preview .session-scoreboard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 1px; gap: 1px; padding: 1px; }
 html.device-preview .score-count { grid-column: 1 / -1; display: contents; }
-html.device-preview .score-count > div { display: grid; grid-template-rows: auto auto; padding: 2px; }
-html.device-preview .score-count > div span { font-size: 4px; letter-spacing: .2px; text-align: center; }
+html.device-preview .score-count > div { display: grid; grid-template-rows: auto 1fr; padding: 2px; align-items: end; }
+html.device-preview .score-count > div span { font-size: 3px; letter-spacing: .2px; text-align: center; line-height: 1.1; min-height: 20px; display: flex; align-items: center; justify-content: center; }
 html.device-preview .score-count > div strong { text-align: center; }
 html.device-preview .score-inning { display: none; }
 html.device-preview .score-tracking { display: none; }
@@ -284,7 +285,7 @@ html.device-preview .score-values strong, html.device-preview .score-inning stro
 html.device-preview .score-tracking { display: none; }
 html.device-preview .zone-panel .panel-topline { display: none; }
 html.device-preview .zone-panel .panel-hint { display: none; }
-html.device-preview .pitch-layout { display: grid; grid-template-columns: 1fr 160px; grid-template-rows: 48px 1fr; gap: 2px; height: calc(100% - 55px); }
+html.device-preview .pitch-layout { display: grid; grid-template-columns: 1fr 160px; grid-template-rows: 48px 1fr; gap: 1px; height: calc(100% - 25px); }
 html.device-preview .pitch-type-control { grid-column: 1 / -1; grid-row: 1; padding: 1px 2px; margin: 0; display: block !important; order: unset; }
 html.device-preview .zone-panel { grid-column: 1; grid-row: 2; padding: 2px; overflow: hidden; display: flex; flex-direction: column; }
 html.device-preview .zone-wrap.with-batter { width: 100%; flex: 1; }
