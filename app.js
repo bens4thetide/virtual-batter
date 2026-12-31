@@ -154,8 +154,8 @@ function renderScoreboard() {
   byId('count-outs').textContent = String(state.session.outs);
   byId('count-inning').textContent = String(state.session.inning);
   byId('count-runs').textContent = String(state.session.totalRuns);
-  byId('count-pitches-inning').textContent = `${state.session.pitchesInInning}/15`;
-  byId('count-pitches-total').textContent = `${state.session.pitchesTotal}/110`;
+  byId('count-pitches-inning').textContent = `${state.session.pitchesInInning}`;
+  byId('count-pitches-total').textContent = `${state.session.pitchesTotal}`;
   byId('count-pitches-inning').classList.toggle('is-over-target', state.session.pitchesInInning > 15);
   byId('count-pitches-total').classList.toggle('is-over-target', state.session.pitchesTotal > 110);
   byId('throw-pitch').disabled = state.session.gameComplete;
