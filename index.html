@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171a16">
+    <title>AI Pitch Coach</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="AI Pitch Coach home">
+          <span class="brand-mark">PC</span>
+          <span class="brand-name">PITCH<br>COACH</span>
+        </a>
+        <nav class="main-nav">
+          <button class="nav-link is-active" data-view="home" aria-current="page"><span class="nav-icon">01</span>Home</button>
+          <button class="nav-link" data-view="pitch"><span class="nav-icon">02</span>Pitching</button>
+          <button class="nav-link" data-view="lineup"><span class="nav-icon">03</span>Lineup</button>
+        </nav>
+        <div class="rail-foot">
+          <span class="status-dot"></span>
+          <span>LOCAL MODE</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>TRAINING</span><span class="crumb-slash">/</span><strong id="topbar-section">DASHBOARD</strong></div>
+          <div class="topbar-right"><span class="offline-tag"><span class="status-dot"></span>OFFLINE READY</span><span class="topbar-date">PITCH LAB <b>·</b> 01</span></div>
+        </header>
+
+        <section class="view is-visible" id="home-view" aria-labelledby="home-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span>SOFTBALL / SIMULATION</p>
+              <h1 id="home-title">Read the hitter.<br><em>Own the pitch.</em></h1>
+              <p class="intro-copy">A practice at-bat starts with one decision. Pick a hitter, work the zone, and learn what draws their swing.</p>
+              <div class="welcome-actions">
+                <button class="button button-primary" id="start-session"><span>START PITCHING</span><span class="button-arrow">&#8594;</span></button>
+                <a class="button button-quiet iphone-preview-link" href="iphone-preview.html">PHONE PREVIEW <span class="button-arrow">&#8599;</span></a>
+              </div>
+            </div>
+            <div class="home-art" aria-hidden="true">
+              <div class="art-label art-label-top">SIMULATION<br>NO. 001</div>
+              <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+              <div class="art-plate"></div>
+              <div class="art-ball"></div>
+              <div class="art-crosshair"></div>
+              <div class="art-label art-label-bottom">MANUAL<br>LOCATION</div>
+            </div>
+          </div>
+          <div class="home-bottom">
+            <div class="section-heading"><div><p class="eyebrow">YOUR ROSTER</p><h2>Today’s lineup</h2></div><button class="text-button" data-view="lineup">MANAGE LINEUP <span>&#8594;</span></button></div>
+            <div class="roster-strip" id="home-roster"></div>
+          </div>
+        </section>
+
+        <section class="view" id="pitch-view" aria-labelledby="pitch-title" hidden>
+          <div class="view-heading pitch-session-heading">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>LIVE SIMULATION / PRACTICE AT-BAT</p><h1 id="pitch-title">Pitching <em>session</em></h1></div>
+            <div class="session-actions"><button class="button button-quiet" id="reset-session">RESET SCENARIO</button><button class="button button-quiet" data-view="home"><span class="button-arrow back-arrow">&#8592;</span><span>END SESSION</span></button></div>
+          </div>
+          <section class="session-scoreboard" aria-label="Current game state">
+            <div class="score-count">
+              <span class="score-heading">COUNT</span>
+              <div class="score-values"><div><span>BALLS</span><strong id="count-balls">0</strong></div><div><span>STRIKES</span><strong id="count-strikes">0</strong></div><div><span>OUTS</span><strong id="count-outs">0</strong></div></div>
+            </div>
+            <div class="score-inning"><span>INNING</span><strong id="count-inning">1</strong></div>
+            <div class="score-tracking" aria-label="Runs and pitch targets">
+              <div><span>RUNS</span><strong id="count-runs">0</strong></div>
+              <div><span>INNING PITCHES</span><strong id="count-pitches-inning">0/15</strong></div>
+              <div><span>GAME PITCHES</span><strong id="count-pitches-total">0/110</strong></div>
+            </div>
+          </section>
+          <div class="pitch-layout">
+            <section class="pitch-panel zone-panel" aria-labelledby="zone-title">
+              <div class="panel-topline"><div><p class="eyebrow">01 / LOCATION</p><h2 id="zone-title">Choose your pitch</h2></div><span class="panel-index">PLATE VIEW</span></div>
+              <p class="panel-hint">Select any point. The center 3 × 3 is the strike zone.</p>
+              <div class="pitch-type-control">
+                <span class="pitch-type-label">PITCH TYPE</span>
+                <div class="pitch-type-options" id="pitch-type" role="group" aria-label="Pitch type">
+                  <button type="button" class="pitch-type-option" data-pitch-type="Fastball" aria-label="Fastball" title="Fastball">FB</button>
+                  <button type="button" class="pitch-type-option" data-pitch-type="Change Up" aria-label="Change Up" title="Change Up">CU</button>
+                  <button type="button" class="pitch-type-option" data-pitch-type="Drop" aria-label="Drop" title="Drop">D</button>
+                  <button type="button" class="pitch-type-option" data-pitch-type="Rise" aria-label="Rise" title="Rise">R</button>
+                  <button type="button" class="pitch-type-option" data-pitch-type="Curve Ball" aria-label="Curve Ball" title="Curve Ball">CB</button>
+                  <button type="button" class="pitch-type-option" data-pitch-type="Screwball" aria-label="Screwball" title="Screwball">SB</button>
+                </div>
+              </div>
+                <div class="zone-wrap with-batter" id="zone-wrap">
+                <div class="zone-side-labels" aria-hidden="true"><span>UP</span><span>MID</span><span>DOWN</span></div>
+                <div class="zone-main">
+                  <div class="zone-column-labels" id="zone-inner-labels" aria-hidden="true"><span>OUT</span><span>MIDDLE</span><span>OUT</span></div>
+                  <div class="location-grid" id="location-grid" role="group" aria-label="Pitch location selector"></div>
+                  <div class="zone-column-labels outside-labels" id="zone-all-labels" aria-hidden="true"><span>BALL</span><span>RIVER</span><span>OUT</span><span>MIDDLE</span><span>OUT</span><span>RIVER</span><span>BALL</span></div>
+                </div>
+                <figure class="batter-outline" id="batter-outline" role="img" aria-label="Right-handed batter outline">
+                  <img src="batter-silhouette.png" alt="">
+                  <figcaption id="batter-side-label">BATS RIGHT</figcaption>
+                </figure>
+              </div>
+              <div class="location-readout"><span class="readout-marker"></span><span>SELECTED</span><strong id="selected-location">Middle / Heart</strong></div>
+              <button class="button button-primary throw-button" id="throw-pitch"><span>READ THE HITTER</span><span class="button-arrow">&#8594;</span></button>
+              <p class="privacy-note">SIMULATION ONLY <span>·</span> NOT FOR OFFICIAL GAME USE</p>
+            </section>
+
+            <div class="pitch-right-column">
+              <section class="pitch-panel batter-panel" aria-labelledby="batter-title">
+                <div class="panel-topline"><div><p class="eyebrow">02 / AT THE PLATE</p><h2 id="batter-title">Current hitter</h2></div><span class="batter-number" id="batter-number">01</span></div>
+                <div class="current-batter" id="current-batter"></div>
+                <div class="switch-stance" id="switch-stance" hidden>
+                  <span class="stance-label">BATTING SIDE</span>
+                  <div class="stance-toggle" role="group" aria-label="Choose switch hitter's batting side">
+                    <button type="button" data-bat-side="Right" aria-pressed="true">RIGHT</button>
+                    <button type="button" data-bat-side="Left" aria-pressed="false">LEFT</button>
+                  </div>
+                </div>
+                <section class="bases-widget" aria-labelledby="bases-title" aria-live="polite">
+                  <div class="bases-heading"><h3 id="bases-title">On the bases</h3><span>LIVE</span></div>
+                  <div class="bases-diamond" role="group" aria-label="Runner positions">
+                    <div class="diamond-path" aria-hidden="true"></div>
+                    <div class="base-marker base-second" id="base-second" aria-label="Second base empty"><span>2B</span><strong id="runner-second"></strong></div>
+                    <div class="base-marker base-third" id="base-third" aria-label="Third base empty"><span>3B</span><strong id="runner-third"></strong></div>
+                    <div class="base-marker base-first" id="base-first" aria-label="First base empty"><span>1B</span><strong id="runner-first"></strong></div>
+                    <div class="base-marker base-home" aria-label="Current batter at home"><span>HOME</span><strong id="plate-batter">RC</strong></div>
+                  </div>
+                  <p class="bases-summary" id="bases-summary">BATTER AT HOME · BASES EMPTY</p>
+                </section>
+                <div class="batter-switcher" id="batter-switcher" aria-label="Select a hitter"></div>
+              </section>
+              <section class="pitch-panel decision-panel" aria-labelledby="decision-title" aria-live="polite">
+                <div class="panel-topline"><div><p class="eyebrow">03 / HITTER READ</p><h2 id="decision-title">Awaiting pitch</h2></div><span class="decision-pulse"></span></div>
+                <div class="decision-result" id="decision-result"><div class="result-placeholder"><span class="placeholder-target">+</span><span>SELECT A LOCATION<br>THEN READ THE HITTER</span></div></div>
+                <div class="history-wrap"><div class="history-heading"><span>RECENT PITCHES</span><span id="history-count">0</span></div><ol class="pitch-history" id="pitch-history"></ol></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="lineup-view" aria-labelledby="lineup-title" hidden>
+          <div class="view-heading lineup-heading">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>ROSTER / PERSONALITY PROFILES</p><h1 id="lineup-title">Meet the <em>lineup.</em></h1><p class="intro-copy">Nine distinct approaches. Their baseline tendencies stay attached every time they return to the plate.</p></div>
+            <button class="button button-primary" id="lineup-start"><span>START SESSION</span><span class="button-arrow">&#8594;</span></button>
+          </div>
+          <div class="lineup-layout">
+            <div class="lineup-list" id="lineup-list" aria-label="Select a hitter"></div>
+            <section class="profile-detail" id="profile-detail" aria-live="polite"></section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-title">
+      <form method="dialog" id="edit-form">
+        <div class="dialog-header"><div><p class="eyebrow">EDIT BASELINE PROFILE</p><h2 id="edit-title">Hitter tendencies</h2></div><button class="icon-button" value="cancel" aria-label="Close dialog">&#215;</button></div>
+        <div class="edit-fields" id="edit-fields"></div>
+        <div class="dialog-actions"><button class="button button-quiet" value="cancel">CANCEL</button><button class="button button-primary" id="save-profile" value="default"><span>SAVE PROFILE</span><span class="button-arrow">&#8594;</span></button></div>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
