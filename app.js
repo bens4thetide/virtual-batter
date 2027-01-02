@@ -501,6 +501,7 @@ function renderDecision(result) {
   const outcome = outcomeSummary(result);
   const outcomeClass = result.foul && !result.caught ? 'is-foul' : result.contact === false ? 'is-miss' : result.outRecorded ? 'is-out' : result.swung && result.contact ? 'is-safe' : '';
   byId('decision-result').innerHTML = `<div class="result-live"><div class="result-word ${result.swung ? 'swing' : 'take'}">${result.swung ? 'SWING' : 'TAKE'}</div><div class="result-meta"><strong>${result.probability}%</strong><span>SWING CHANCE</span></div></div><div class="result-pitch-type">${escapeHtml(result.pitchType || 'Fastball')} · ${escapeHtml(result.location || '')}</div>${outcome ? `<div class="result-outcome ${outcomeClass}">${escapeHtml(outcome)}</div>` : ''}${result.nextBatterMessage ? `<p class="result-next">${escapeHtml(result.nextBatterMessage)}</p>` : ''}<p class="decision-explanation">${escapeHtml(result.explanation)}</p>`;
+  playSoundForResult(result);
 }
 
 function renderHistory() {
@@ -604,6 +605,7 @@ document.querySelectorAll('[data-view]').forEach((button) => button.addEventList
 byId('start-session').addEventListener('click', () => showView('pitch'));
 byId('lineup-start').addEventListener('click', () => showView('pitch'));
 byId('throw-pitch').addEventListener('click', readHitter);
+byId('sound-toggle').addEventListener('click', toggleSound);
 byId('pitch-type').addEventListener('click', (event) => {
   const button = event.target.closest('[data-pitch-type]');
   if (!button) return;
